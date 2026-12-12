@@ -25,13 +25,11 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.13"
-      - name: Install pipx
+      - name: Install JSON Schema validator
         run: |
-          python3 -m pip install --user pipx
-          python3 -m pipx ensurepath
-        shell: bash
-      - name: Install jsonschema
-        run: pipx install check-jsonschema
+          python -m venv "$RUNNER_TEMP/catalog-validator"
+          "$RUNNER_TEMP/catalog-validator/bin/python" -m pip install check-jsonschema
+          echo "$RUNNER_TEMP/catalog-validator/bin" >> "$GITHUB_PATH"
       - name: Validate Materials
         run: check-jsonschema --schemafile materials.schema.json materials.json
       - name: Validate Filaments
