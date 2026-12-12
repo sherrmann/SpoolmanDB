@@ -808,6 +808,14 @@
                 {
                     "name": "Atomic Orange",
                     "hex": "FF3300"
+                },
+                {
+                    "name": "Cold Fusion Blue",
+                    "hex": "00CED1"
+                },
+                {
+                    "name": "Reactor Red",
+                    "hex": "FF0000"
                 }
             ]
         }
