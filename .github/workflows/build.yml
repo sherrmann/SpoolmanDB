@@ -47,6 +47,14 @@ jobs:
           python-version: "3.13"
       - name: Compile filaments
         run: python3 scripts/compile_filaments.py
+      - name: Preserve published IDs during automatic upstream syncs
+        if: startsWith(github.head_ref || github.ref_name, 'upstream-sync/')
+        run: |
+          git fetch --no-tags --depth=1 origin main
+          published="$RUNNER_TEMP/published-catalog"
+          git worktree add --detach "$published" FETCH_HEAD
+          (cd "$published" && python3 scripts/compile_filaments.py)
+          python3 scripts/check_published_ids.py "$published/filaments.json" filaments.json
       - uses: actions/upload-artifact@v7
         with:
           name: filaments
