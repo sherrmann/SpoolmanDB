@@ -4,6 +4,7 @@ Errors are things that are mechanically certain to be wrong and fail the build.
 Warnings are heuristics that need a human to judge; they never fail the build.
 """
 
+import argparse
 import json
 import re
 import sys
@@ -224,7 +225,7 @@ def check_numbers(rep, where, filament):
         )
 
 
-def lint_file(path: Path, keysets) -> Report:
+def lint_file(path: Path, keysets, base_dir: Path | None = None) -> Report:
     rep = Report()
     fil_keys, color_keys, weight_keys = keysets
 
@@ -243,7 +244,15 @@ def lint_file(path: Path, keysets) -> Report:
             f"consider {expected}.json",
         )
 
+    prior_filaments = []
+    if base_dir is not None and (prior_file := base_dir / path.name).is_file():
+        prior = json.loads(prior_file.read_text(encoding="utf-8"))
+        if prior.get("manufacturer") == manufacturer:
+            prior_filaments = prior.get("filaments", [])
+
     for i, filament in enumerate(data.get("filaments", [])):
+        if filament in prior_filaments:
+            continue
         where = f"{path.name} filaments[{i}]"
         check_keys(rep, where, filament, fil_keys, "filament")
         for j, color in enumerate(filament.get("colors", [])):
@@ -263,12 +272,16 @@ def lint_file(path: Path, keysets) -> Report:
 
 
 def main(argv):
-    paths = [Path(a) for a in argv[1:]] or sorted(FILAMENTS_DIR.glob("*.json"))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("files", nargs="*", type=Path)
+    parser.add_argument("--base-dir", type=Path, help="skip unchanged filament entries from this directory")
+    args = parser.parse_args(argv[1:])
+    paths = args.files or sorted(FILAMENTS_DIR.glob("*.json"))
     keysets = allowed_keys(json.loads(SCHEMA.read_text(encoding="utf-8")))
 
     errors = warnings = 0
     for path in paths:
-        rep = lint_file(path, keysets)
+        rep = lint_file(path, keysets, args.base_dir)
         errors += len(rep.errors)
         warnings += len(rep.warnings)
         for where, msg, hint in rep.errors:

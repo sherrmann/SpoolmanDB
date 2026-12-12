@@ -18,6 +18,8 @@ permissions:
 
 jobs:
   validate:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -40,20 +42,29 @@ jobs:
         run: check-jsonschema --schemafile filaments.schema.json filaments/*
       - name: Validate purchase links
         run: check-jsonschema --schemafile purchase_options.schema.json purchase_options.json
-      - name: Test compiler, formatter, naming rules and catalog preview
+      - name: Test compiler, formatter, naming rules, catalog preview and changed-entry lint
         run: |
           python3 scripts/test_compile_filaments.py
           python3 scripts/test_format_filaments.py
           python3 scripts/test_filament_names.py
           python3 scripts/test_preview_catalog.py
-      - name: Lint new manufacturer files
+          python3 scripts/test_lint_comparison.py
+      - name: Review catalog changes
         if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          # Previously published catalog names determine the IDs stored by Spoolman installations.
-          git diff --name-only -z --diff-filter=A "$BASE_SHA" HEAD -- 'filaments/*.json' |
-            xargs -0 -r python3 scripts/lint_filaments.py
+          if ! git diff --quiet --diff-filter=ACMR "$BASE_SHA" HEAD -- filaments.json '.vscode/**' '.idea/**' '.DS_Store' ':(glob)**/.DS_Store'; then
+            echo "Remove generated catalog and editor files from the pull request."
+            exit 1
+          fi
+          mapfile -d '' -t changed < <(git diff --name-only -z --diff-filter=ACMR "$BASE_SHA" HEAD -- 'filaments/*.json')
+          if (( ${#changed[@]} )); then
+            base="$RUNNER_TEMP/catalog-review-base"
+            git worktree add --detach "$base" "$BASE_SHA"
+            python3 scripts/lint_filaments.py --base-dir "$base/filaments" "${changed[@]}"
+            python3 scripts/preview_catalog.py --base-dir "$base/filaments" --out "$GITHUB_STEP_SUMMARY" "${changed[@]}"
+          fi
   compile:
     runs-on: ubuntu-latest
     needs: [validate]

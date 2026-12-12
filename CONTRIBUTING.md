@@ -7,7 +7,7 @@ come up most in review.
 
 - One manufacturer per PR. Size doesn't matter, a full catalog in one PR is fine.
 - Link your sources in the PR description.
-- Check the [open PRs](https://github.com/Donkie/SpoolmanDB/pulls) for the same
+- Check the [open PRs](https://github.com/sherrmann/SpoolmanDB/pulls) for the same
   manufacturer first. Duplicates are common.
 - Run the validation below.
 - Make sure the diff contains only your manufacturer's file.
@@ -188,16 +188,11 @@ python3 scripts/lint_filaments.py filaments/yourfile.json
 python3 scripts/compile_filaments.py
 ```
 
-Formatting and all three validation commands have to pass; CI runs the same
-checks. The compile step catches what the schema can't, like duplicate IDs.
-The linter checks the conventions on this page, and also prints warnings that
-don't fail the build but are usually worth a look.
+The compiler checks the full catalog for duplicate IDs. CI validates the
+schemas for all manufacturers, materials and purchase links. It lints added
+and changed filament entries against the pull request base. Running the
+linter locally without `--base-dir` checks the entire manufacturer file.
 
-When you open the PR, a bot comments with every entry your change would add to
-Spoolman. Read it against the manufacturer's catalog before asking for review.
-It also warns when something you're adding looks like a product the database
-already has - the same name written differently, or one word apart from an
-existing one. That check compares the product line and the colour separately
-within one manufacturer, material and weight. It's a heuristic: it never fails
-the build, and manufacturers do sell products a single word apart. Check each
-one, and if it's a real product say so in the PR.
+The **validate** job summary lists the compiled entries your pull request
+adds. Check the weights, spool types and diameters against the manufacturer's
+catalog before asking for review.
