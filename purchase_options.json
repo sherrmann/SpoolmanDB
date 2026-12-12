@@ -1,0 +1,42 @@
+[
+    {
+        "id": "prusament_petg_galaxyblack_1000_175_p",
+        "ean": "8594173675308",
+        "options": [
+            {
+                "store": "3DJake Deutschland",
+                "ships_to": [
+                    "DE"
+                ],
+                "url": "https://www.3djake.de/prusa/prusament-petg-prusa-galaxy-black-nfc"
+            },
+            {
+                "store": "3DJake Schweiz",
+                "ships_to": [
+                    "CH"
+                ],
+                "url": "https://www.3djake.ch/de-CH/prusa/prusament-petg-prusa-galaxy-black-nfc"
+            }
+        ]
+    },
+    {
+        "id": "prusament_petg_prusaorange_1000_175_p",
+        "ean": "8594173675094",
+        "options": [
+            {
+                "store": "3DJake Deutschland",
+                "ships_to": [
+                    "DE"
+                ],
+                "url": "https://www.3djake.de/prusa/prusament-petg-prusa-orange-nfc"
+            },
+            {
+                "store": "3DJake Schweiz",
+                "ships_to": [
+                    "CH"
+                ],
+                "url": "https://www.3djake.ch/de-CH/prusa/prusament-petg-prusa-orange-nfc"
+            }
+        ]
+    }
+]

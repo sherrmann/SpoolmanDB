@@ -234,6 +234,12 @@ def compile_filaments():
             print(f["id"])
         raise ValueError("Found non-unique ids")
 
+    # Store links point to a particular weight, diameter and spool type.
+    offers = json.loads(Path("purchase_options.json").read_text(encoding="utf-8"))
+    for offer in offers:
+        if "id" in offer and offer["id"] not in seen_ids:
+            raise ValueError(f"Unknown purchase-options filament ID: {offer['id']}")
+
     # Sort the filaments by manufacturer, material, then name
     all_filaments.sort(key=lambda x: (x["manufacturer"], x["material"], x["name"]))
 

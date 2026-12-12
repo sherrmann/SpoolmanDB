@@ -1,0 +1,93 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "array",
+    "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+            "options"
+        ],
+        "anyOf": [
+            {
+                "required": [
+                    "id"
+                ]
+            },
+            {
+                "required": [
+                    "ean"
+                ]
+            }
+        ],
+        "properties": {
+            "id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Exact compiled filament variant ID."
+            },
+            "ean": {
+                "type": "string",
+                "pattern": "^[0-9]{8,14}$",
+                "description": "Barcode of the packaged spool."
+            },
+            "options": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "store",
+                        "url",
+                        "ships_to"
+                    ],
+                    "properties": {
+                        "store": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "url": {
+                            "$ref": "#/$defs/link"
+                        },
+                        "ships_to": {
+                            "type": "array",
+                            "minItems": 1,
+                            "uniqueItems": true,
+                            "items": {
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "affiliate": {
+                            "type": "boolean"
+                        },
+                        "url_plain": {
+                            "$ref": "#/$defs/link"
+                        }
+                    },
+                    "if": {
+                        "properties": {
+                            "affiliate": {
+                                "const": true
+                            }
+                        },
+                        "required": [
+                            "affiliate"
+                        ]
+                    },
+                    "then": {
+                        "required": [
+                            "url_plain"
+                        ]
+                    }
+                }
+            }
+        }
+    },
+    "$defs": {
+        "link": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+        }
+    }
+}
