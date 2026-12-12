@@ -14,8 +14,14 @@
             "diameters": [
                 1.75
             ],
-            "extruder_temp_range": [200, 220],
-            "bed_temp_range": [40, 60],
+            "extruder_temp_range": [
+                200,
+                220
+            ],
+            "bed_temp_range": [
+                40,
+                60
+            ],
             "colors": [
                 {
                     "name": "Black",

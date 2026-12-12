@@ -88,13 +88,13 @@ def check_keys(rep, where, obj, permitted, kind):
         )
 
 
-def check_name(rep, where, name, material, manufacturer):
-    if PLACEHOLDER not in name:
+def check_name(rep, where, name, material, manufacturer, color_count):
+    if color_count > 1 and PLACEHOLDER not in name:
         rep.error(where, f"name {name!r} is missing the {PLACEHOLDER} placeholder")
         return
 
-    if name != name.strip() or "  " in name:
-        rep.error(where, f"name {name!r} has leading, trailing or doubled whitespace")
+    if not name or name != name.strip() or "  " in name:
+        rep.error(where, f"name {name!r} is empty or has leading, trailing or doubled whitespace")
 
     remainder = name.replace(PLACEHOLDER, "")
 
@@ -194,7 +194,18 @@ def check_numbers(rep, where, filament):
     for i, weight in enumerate(filament["weights"]):
         net = weight["weight"]
         tare = weight.get("spool_weight")
-        if tare is not None and tare >= net:
+        if tare is None:
+            rep.error(
+                f"{where} weights[{i}]",
+                "missing spool_weight",
+                "Spoolman subtracts this from a weighed spool to work out how "
+                "much filament is left, so it only works as a measured number: "
+                "put an empty spool on a kitchen scale and use what it says. A "
+                "guess makes every estimate made from it wrong, and nobody can "
+                "tell afterwards which values were guessed. If you can't weigh "
+                "one, leave this filament out of the PR rather than estimating.",
+            )
+        elif tare >= net:
             rep.warn(
                 f"{where} weights[{i}]",
                 f"spool_weight {tare} is not less than the filament weight {net}",
@@ -252,7 +263,8 @@ def lint_file(path: Path, keysets, base_dir: Path | None = None) -> Report:
         if not {"name", "material", "colors", "weights", "diameters", "density"} <= set(filament):
             continue  # schema validation reports missing required fields
 
-        check_name(rep, where, filament["name"], filament["material"], manufacturer)
+        check_name(rep, where, filament["name"], filament["material"], manufacturer,
+                   len(filament["colors"]))
         check_colors(rep, where, filament)
         check_numbers(rep, where, filament)
 

@@ -34,14 +34,21 @@ jobs:
           python -m venv "$RUNNER_TEMP/catalog-validator"
           "$RUNNER_TEMP/catalog-validator/bin/python" -m pip install check-jsonschema
           echo "$RUNNER_TEMP/catalog-validator/bin" >> "$GITHUB_PATH"
+      - name: Check filament formatting
+        run: python3 scripts/format_filaments.py --check
       - name: Validate Materials
         run: check-jsonschema --schemafile materials.schema.json materials.json
       - name: Validate Filaments
         run: check-jsonschema --schemafile filaments.schema.json filaments/*
       - name: Validate purchase links
         run: check-jsonschema --schemafile purchase_options.schema.json purchase_options.json
-      - name: Test comparison against the published catalog
-        run: python3 scripts/test_lint_comparison.py
+      - name: Test compiler, formatter, naming rules, catalog preview and changed-entry lint
+        run: |
+          python3 scripts/test_compile_filaments.py
+          python3 scripts/test_format_filaments.py
+          python3 scripts/test_filament_names.py
+          python3 scripts/test_preview_catalog.py
+          python3 scripts/test_lint_comparison.py
       - name: Review catalog changes
         if: github.event_name == 'pull_request'
         env:

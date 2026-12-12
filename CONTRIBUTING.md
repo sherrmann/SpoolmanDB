@@ -26,7 +26,16 @@ work out how much filament people have left. Read the values off a real source
 yourself.
 
 If you can't find a value, leave the field out. An empty optional field is fine,
-a guessed one is a bug.
+a guessed one is a bug. The exception is `spool_weight`: without it Spoolman
+can't work out how much filament is left from a weighing, so the lint rejects a
+filament that has none.
+
+**`spool_weight` only means anything if you measured it.** Put an empty spool on
+a kitchen scale and write down what it says. A number that's rounded off, copied
+from a similar spool or assumed from the spool size is worse than no entry at
+all: it silently skews every remaining-filament estimate made from it, and once
+merged nobody can tell it apart from a real measurement. If you can't weigh one,
+leave that filament for someone who can.
 
 ## Naming
 
@@ -50,16 +59,24 @@ a guessed one is a bug.
 
 Spell it the way the manufacturer does, including their capitalisation.
 
+`{color_name}` is required when `colors` contains multiple entries. With exactly
+one color entry, a fixed product name such as `"name": "eMarble"` is also allowed.
+Keep the color entry and its hex value; its name is only added to the product
+name when you use the placeholder.
+
 ## The material field
 
 `material` is the plastic, not the branding. It's used to group and filter across
 every manufacturer, so it has to mean the same thing everywhere.
 
-| They call it | You write                                             |
-| ------------ | ----------------------------------------------------- |
-| PETG-Tough   | `"material": "PETG"`, `"name": "Tough {color_name}"`  |
-| PETG HF      | `"material": "PETG"`, `"name": "HF {color_name}"`     |
-| TPU for AMS  | `"material": "TPU"`, `"name": "{color_name} for AMS"` |
+| They call it      | You write                                                   |
+| ----------------- | ----------------------------------------------------------- |
+| PETG-Tough        | `"material": "PETG"`, `"name": "Tough {color_name}"`        |
+| PETG HF           | `"material": "PETG"`, `"name": "HF {color_name}"`           |
+| TPU for AMS       | `"material": "TPU"`, `"name": "{color_name} for AMS"`       |
+| TPU 95A           | `"material": "TPU-95A"`, `"name": "{color_name}"`           |
+| PLA-CF High Speed | `"material": "PLA-CF"`, `"name": "High Speed {color_name}"` |
+| PC-FR             | `"material": "PC+FR"`, `"name": "{color_name}"`             |
 
 `-CF` and `-GF` mean a real carbon or glass fiber additive: `PETG-CF`, `ASA-GF`,
 `PETG-CF10`. `-95A` and `-55D` on TPU are shore hardness. Don't use that pattern
@@ -97,8 +114,9 @@ filament objects, not one object with two weights.
 Same for spool types. A filament sold on both cardboard and plastic gets a second
 entry under `weights`, but only if every color is available on both.
 
-`weight` is the filament's net weight and `spool_weight` is the empty spool.
-Don't use the shipping weight from a store listing for either.
+`weight` is the filament's net weight and `spool_weight` is the empty spool,
+measured. Both are required. Don't use the shipping weight from a store listing
+for either.
 
 ## Temperatures
 
@@ -114,8 +132,8 @@ temperature out if none is needed.
 - Don't commit editor files like `.vscode/` or `.DS_Store`.
 - Don't change the workflows, schema or compile script in a data PR. If the
   schema needs changing, open a separate PR and say why.
-- Watch your line endings. Some files are CRLF and a Windows editor converting
-  one to LF rewrites every line.
+- Filament files use LF line endings, four-space indentation, and no final
+  newline. Run `python3 scripts/format_filaments.py` to format them.
 - Spell the field names exactly. Unknown keys pass validation and then get
   dropped silently, so `extruder_temp_rang` or a trailing space means your data
   never lands.
@@ -164,6 +182,7 @@ Create `filaments/<manufacturer>.json`, lowercase, no spaces.
 ```bash
 pipx install check-jsonschema
 
+python3 scripts/format_filaments.py
 check-jsonschema --schemafile filaments.schema.json filaments/*
 python3 scripts/lint_filaments.py filaments/yourfile.json
 python3 scripts/compile_filaments.py
