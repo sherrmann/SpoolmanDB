@@ -28,6 +28,12 @@ entries or you can split up the filament object into multiple ones.
  * **glow** *(optional)* - Boolean true/false if this filament has a glow-in-the-dark effect.
  * **colors** - An array of objects with `name` and `hex` fields. Name should be what the manufacturer calls it. Hex should be the hex code of the color, can include an alpha channel if it's a transparent color. If it's a multi-color filament, specify `hexes` instead of `hex` and provide a list of hex codes. You can also set the `finish`, `multi_color_direction`, `pattern`, `translucent` and `glow` fields here if the specific color is different from the others.
 
+## Regional purchase links
+
+Spoolman NG reads [purchase_options.json](purchase_options.json) when it syncs this catalog. Group links for the same packaged spool under its exact compiled filament ID, its barcode as a string, or both. Check the material, color, diameter and package weight against each product page. List only the shipping regions you verified for that store. A refill and a full spool can have different barcodes.
+
+The initial entries cover the 1 kg, 1.75 mm Prusament PETG Galaxy Black and Prusa Orange spools on the German and Swiss 3DJake storefronts. They are plain product links. Prices and stock are checked by the buyer at the store. For an affiliate entry, provide both `affiliate: true` and a plain alternative in `url_plain`. [Spoolman NG format and lookup behavior](https://github.com/sherrmann/Spoolman-NG/blob/master/docs/purchase-options.md)
+
 ## Materials
 All materials are found in the `materials.json` file.
 
