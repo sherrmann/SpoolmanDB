@@ -52,7 +52,6 @@
                     "hex": "9A232D",
                     "translucent": true
                 }
-
             ]
         },
         {
@@ -63,7 +62,7 @@
                 {
                     "weight": 1000,
                     "spool_weight": 251,
-		    "spool_type": "plastic"
+                    "spool_type": "plastic"
                 }
             ],
             "diameters": [
@@ -176,7 +175,7 @@
                     "name": "Yellow",
                     "hex": "ECD018"
                 }
-                ]
+            ]
         },
         {
             "name": "Sparkle {color_name}",
@@ -186,7 +185,7 @@
                 {
                     "weight": 1000,
                     "spool_weight": 251,
-		    "spool_type": "plastic"
+                    "spool_type": "plastic"
                 }
             ],
             "diameters": [
@@ -222,7 +221,7 @@
                 }
             ]
         },
-	{
+        {
             "name": "Transparent {color_name}",
             "material": "PLA",
             "density": 1.27,
@@ -238,7 +237,7 @@
             ],
             "extruder_temp": 210,
             "bed_temp": 60,
-	    "translucent": true,
+            "translucent": true,
             "colors": [
                 {
                     "name": "Red",
@@ -267,6 +266,28 @@
                 {
                     "name": "Yellow",
                     "hex": "ECD018"
+                }
+            ]
+        },
+        {
+            "name": "{color_name}",
+            "material": "ABS",
+            "density": 1.04,
+            "weights": [
+                {
+                    "weight": 1000,
+                    "spool_weight": 251
+                }
+            ],
+            "diameters": [
+                1.75
+            ],
+            "extruder_temp": 250,
+            "bed_temp": 105,
+            "colors": [
+                {
+                    "name": "Black",
+                    "hex": "000000"
                 }
             ]
         }
