@@ -991,6 +991,30 @@
                 {
                     "name": "Mocha Mousse",
                     "hex": "A47B67"
+                },
+                {
+                    "name": "Black",
+                    "hex": "000000"
+                },
+                {
+                    "name": "White",
+                    "hex": "FFFFFF"
+                },
+                {
+                    "name": "Grey",
+                    "hex": "75787B"
+                },
+                {
+                    "name": "Red",
+                    "hex": "BC2726"
+                },
+                {
+                    "name": "Yellow",
+                    "hex": "FFF13F"
+                },
+                {
+                    "name": "Green",
+                    "hex": "1DAA27"
                 }
             ]
         },

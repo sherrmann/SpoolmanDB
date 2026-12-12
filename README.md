@@ -6,6 +6,7 @@ The database is hosted using GitHub Pages, you can browse it at: [https://sherrm
 This is a fork of [Donkie/SpoolmanDB](https://github.com/Donkie/SpoolmanDB) that additionally includes reviewed data from upstream pull requests that have not been merged there yet.
 
 You can contribute to this database by adding/editing files and submitting pull requests in this repository.
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
 ## Filaments
 The source files are in the `filaments` folder. When this database is deployed, they will be expanded/compiled into a single JSON file called `filaments.json`.
