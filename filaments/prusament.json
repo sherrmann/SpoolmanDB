@@ -45,7 +45,7 @@
                 },
                 {
                     "name": "Urban Grey",
-                    "hex": "999596"
+                    "hex": "95908C"
                 },
                 {
                     "name": "Chalky Blue",
@@ -53,7 +53,7 @@
                 },
                 {
                     "name": "Jungle Green",
-                    "hex": "007249"
+                    "hex": "007248"
                 },
                 {
                     "name": "Neon Green Transparent",
@@ -66,27 +66,27 @@
                 },
                 {
                     "name": "Pistachio Green",
-                    "hex": "93A683"
+                    "hex": "93A682"
                 },
                 {
                     "name": "Terracotta Light",
-                    "hex": "B87F6A"
+                    "hex": "B87F69"
                 },
                 {
                     "name": "Yellow Gold",
-                    "hex": "9A8524"
+                    "hex": "9A8523"
                 },
                 {
                     "name": "Jet Black",
-                    "hex": "24292A"
+                    "hex": "292B2B"
                 },
                 {
                     "name": "Prusa Orange",
-                    "hex": "EA5E1A"
+                    "hex": "EB5403"
                 },
                 {
                     "name": "Signal White",
-                    "hex": "E3DFD9"
+                    "hex": "E5E0E1"
                 },
                 {
                     "name": "Lipstick Red",
@@ -207,14 +207,14 @@
             "colors": [
                 {
                     "name": "Natural",
-                    "hex": "fffcf4"
+                    "hex": "F9F3E5"
                 }
             ]
         },
         {
             "name": "{color_name}",
             "material": "PVB",
-            "density": 1.10,
+            "density": 1.1,
             "weights": [
                 {
                     "weight": 1000.0,
@@ -314,15 +314,15 @@
                 },
                 {
                     "name": "Prusa Pro Green",
-                    "hex": "5AECCB"
+                    "hex": "00FA9A"
                 },
                 {
                     "name": "Sapphire Blue",
                     "hex": "3B4468"
                 },
-			    {
+                {
                     "name": "Olive Green",
-                    "hex": "636B2F"
+                    "hex": "617512"
                 }
             ]
         },
@@ -353,23 +353,23 @@
             "colors": [
                 {
                     "name": "Natural",
-                    "hex": "DFDFD3"
+                    "hex": "D6D6CB"
                 },
                 {
                     "name": "Lipstick Red",
-                    "hex": "D02F37"
+                    "hex": "D03036"
                 },
                 {
                     "name": "Signal White",
-                    "hex": "E3DFD9"
+                    "hex": "E3DFD7"
                 },
                 {
                     "name": "Prusa Orange",
-                    "hex": "EA5E1A"
+                    "hex": "F55927"
                 },
                 {
                     "name": "Jet Black",
-                    "hex": "24292A"
+                    "hex": "292824"
                 },
                 {
                     "name": "Galaxy Black",
@@ -377,15 +377,15 @@
                 },
                 {
                     "name": "Prusa Pro Green",
-                    "hex": "5AECCB"
+                    "hex": "00FA9A"
                 },
                 {
                     "name": "Sapphire Blue",
-                    "hex": "3B4468"
+                    "hex": "3B4467"
                 },
-			    {
+                {
                     "name": "Olive Green",
-                    "hex": "636B2F"
+                    "hex": "617512"
                 }
             ]
         },
@@ -445,11 +445,11 @@
                 },
                 {
                     "name": "Gentleman's Grey",
-                    "hex": "354047"
+                    "hex": "354046"
                 },
                 {
                     "name": "Army Green",
-                    "hex": "5E6345"
+                    "hex": "5E6344"
                 },
                 {
                     "name": "Galaxy Purple",
@@ -465,7 +465,7 @@
                 },
                 {
                     "name": "Prusa Orange",
-                    "hex": "EA5E1A"
+                    "hex": "FE6E31"
                 },
                 {
                     "name": "Pineapple Yellow",
