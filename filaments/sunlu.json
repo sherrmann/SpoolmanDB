@@ -1015,6 +1015,10 @@
                 {
                     "name": "Green",
                     "hex": "1DAA27"
+                },
+                {
+                    "name": "Sunny Orange",
+                    "hex": "ED7334"
                 }
             ]
         },
@@ -1404,6 +1408,10 @@
                 {
                     "name": "Midnight",
                     "hex": "0B1F2D"
+                },
+                {
+                    "name": "Chocolate",
+                    "hex": "793D00"
                 }
             ]
         },
