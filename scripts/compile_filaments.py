@@ -38,14 +38,15 @@ class Color(TypedDict):
     name: str
     hex: NotRequired[str]
     hexes: NotRequired[list[str]]
+    codes: NotRequired[list[str]]
+    eans: NotRequired[list[str]]
+    eans_refill: NotRequired[list[str]]
+    transmission_distance: NotRequired[float]
     finish: NotRequired[Finish | None]
     multi_color_direction: NotRequired[MultiColorDirection | None]
     pattern: NotRequired[Pattern | None]
     translucent: NotRequired[bool]
     glow: NotRequired[bool]
-    codes: NotRequired[list[str]]
-    eans: NotRequired[list[str]]
-    eans_refill: NotRequired[list[str]]
 
 
 class Filament(TypedDict):
@@ -64,6 +65,7 @@ class Filament(TypedDict):
     pattern: NotRequired[Pattern | None]
     translucent: NotRequired[bool]
     glow: NotRequired[bool]
+    country_of_origin: NotRequired[str]
 
 
 SPOOL_TYPE_MAP = {
@@ -111,6 +113,7 @@ def expand_filament_data(manufacturer: str, data: Filament) -> Iterator[dict]:
     pattern = data.get("pattern", None)
     translucent = data.get("translucent", False)
     glow = data.get("glow", False)
+    country_of_origin = data.get("country_of_origin", None)
 
     for weight_obj in weights:
         weight = weight_obj["weight"]
@@ -129,9 +132,6 @@ def expand_filament_data(manufacturer: str, data: Filament) -> Iterator[dict]:
                 color_pattern = color_obj.get("pattern", None)
                 color_translucent = color_obj.get("translucent", None)
                 color_glow = color_obj.get("glow", None)
-                color_codes = color_obj.get("codes", None)
-                color_eans = color_obj.get("eans", None)
-                color_eans_refill = color_obj.get("eans_refill", None)
 
                 if color_finish is None:
                     color_finish = finish
@@ -189,6 +189,7 @@ def expand_filament_data(manufacturer: str, data: Filament) -> Iterator[dict]:
                     "diameter": diameter,
                     "color_hex": color_hex,
                     "color_hexes": color_hexes,
+                    "transmission_distance": color_obj.get("transmission_distance", None),
                     "extruder_temp": extruder_temp,
                     "extruder_temp_range": extruder_temp_range,
                     "bed_temp": bed_temp,
@@ -198,9 +199,10 @@ def expand_filament_data(manufacturer: str, data: Filament) -> Iterator[dict]:
                     "pattern": color_pattern,
                     "translucent": color_translucent,
                     "glow": color_glow,
-                    "codes": color_codes,
-                    "eans": color_eans,
-                    "eans_refill": color_eans_refill,
+                    "country_of_origin": country_of_origin,
+                    "codes": color_obj.get("codes"),
+                    "eans": color_obj.get("eans"),
+                    "eans_refill": color_obj.get("eans_refill"),
                 }
 
 
@@ -212,7 +214,7 @@ def get_filaments_from_data(data: dict) -> Iterator[dict]:
 
 def load_json(file: Path) -> dict:
     """A function that loads JSON data from a file and returns it as a dictionary."""
-    with file.open() as f:
+    with file.open(encoding="utf-8") as f:
         return json.load(f)
 
 
